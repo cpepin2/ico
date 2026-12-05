@@ -1,0 +1,3 @@
+# This directory is a Cloudflare Worker, not part of the public PHP site.
+# If it is ever uploaded into the web root by mistake, serve nothing from it.
+Require all denied

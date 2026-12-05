@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit the real file.
+CONNECTOR_TOKEN="choose-a-long-random-string"
+IG_ACCESS_TOKEN="paste-your-instagram-long-lived-token"
