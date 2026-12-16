@@ -24,7 +24,8 @@ nav a{padding:.6rem 0}
 h1{font-size:clamp(2.75rem,5.3vw,4.5rem);line-height:.97;font-stretch:68%}h1 span{display:block}
 .pitch p{margin-top:1.25rem;font-size:1.15rem;max-width:34em}
 .pitch .small{font-size:1rem;margin-top:.8rem;color:#c9dedb}
-.buy{display:inline-block;margin-top:1.6rem;background:var(--orange);color:var(--deep);font-weight:750;font-size:1.2rem;text-decoration:none;padding:1rem 1.5rem;border-radius:4px}
+.buy{display:inline-block;margin-top:1.6rem;background:var(--orange);color:var(--deep);font-weight:750;font-size:1.2rem;text-decoration:none;padding:1rem .75rem;border-radius:4px;min-width:13.24em;text-align:center}
+.wrap .cta{max-width:none;margin-top:0}
 .buy:hover{background:#ff7d50}
 .buy.dark{background:var(--deep);color:var(--cream)}.buy.dark:hover{background:var(--teal)}
 
@@ -84,6 +85,7 @@ footer a{padding:.5rem 0}
 
 @media(min-width:940px){
   .split{grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);gap:4.5rem;align-items:center}
+  .cta{text-align:center}
   .steps picture{order:0}
   .steps .two{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
   .pour .two{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
