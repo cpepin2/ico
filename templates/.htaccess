@@ -1,0 +1,15 @@
+# templates.icostl.com: the Plain Good Templates landing page (plain HTML, no PHP)
+DirectoryIndex index.html
+ErrorDocument 404 default
+
+# The site-wide rules above this folder don't apply here
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
+
+# File names here aren't hashed, so keep caching short and edits show up the same day
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|svg|png|webp|woff2)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+</IfModule>
