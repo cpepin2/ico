@@ -2,9 +2,16 @@
 DirectoryIndex index.html
 ErrorDocument 404 default
 
-# The site-wide rules above this folder don't apply here
+# These rules replace the site-wide rewrite rules in the folder above
 <IfModule mod_rewrite.c>
-    RewriteEngine Off
+    RewriteEngine On
+
+    # The same files can be reached at icostl.com/templates/. Send those visits to the real address.
+    RewriteCond %{HTTP_HOST} ^(www\.)?icostl\.com$ [NC]
+    RewriteRule ^(.*)$ https://templates.icostl.com/$1 [R=301,L]
+
+    # Hostinger's "Coming soon" placeholder
+    RewriteRule ^default\.php$ https://templates.icostl.com/ [R=301,L]
 </IfModule>
 
 # File names here aren't hashed, so keep caching short and edits show up the same day
