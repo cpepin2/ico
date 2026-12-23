@@ -1,0 +1,25 @@
+# barcount.icostl.com: the phone counting page for the Bar Inventory Workbook (plain HTML, no PHP)
+DirectoryIndex index.html
+ErrorDocument 404 default
+
+# These rules replace the site-wide rewrite rules in the folder above
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # The same files can be reached at icostl.com/barcount/. Send those visits to the real address.
+    RewriteCond %{HTTP_HOST} ^(www\.)?icostl\.com$ [NC]
+    RewriteRule ^(.*)$ https://barcount.icostl.com/$1 [R=301,L]
+
+    # Hostinger's "Coming soon" placeholder
+    RewriteRule ^default\.php$ https://barcount.icostl.com/ [R=301,L]
+</IfModule>
+
+# File names here aren't hashed, so keep caching short and edits show up the same day
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|json|svg|png|woff2)$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
