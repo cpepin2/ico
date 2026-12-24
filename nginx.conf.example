@@ -35,7 +35,7 @@ server {
         return 404;
     }
 
-    location ~ /\.(git|env) {
+    location ~ /\.(git|env|claude) {
         deny all;
         return 404;
     }

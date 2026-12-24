@@ -17,7 +17,7 @@ ErrorDocument 404 /404.php
 # Note: /includes/form-handler.php is the contact form's POST endpoint and must
 # stay reachable. Everything else under /includes/ is denied.
 # --------------------------------------------------------------------------
-RedirectMatch 404 ^/\.git(/|$)
+RedirectMatch 404 ^/\.(git|claude)(/|$)
 RedirectMatch 404 ^/storage(/|$)
 RedirectMatch 404 ^/vendor(/|$)
 RedirectMatch 404 ^/(scripts|tests|docs)(/|$)
