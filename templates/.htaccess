@@ -1,4 +1,6 @@
-# templates.icostl.com: the Plain Good Templates landing page (plain HTML, no PHP)
+# count.icostl.com: the Plain Good Templates landing page (plain HTML, no PHP)
+# The count subdomain points at this folder. templates.icostl.com was the address until
+# December 2026. It points here too, and forwards to the new one.
 DirectoryIndex index.html
 ErrorDocument 404 default
 
@@ -8,10 +10,15 @@ ErrorDocument 404 default
 
     # The same files can be reached at icostl.com/templates/. Send those visits to the real address.
     RewriteCond %{HTTP_HOST} ^(www\.)?icostl\.com$ [NC]
-    RewriteRule ^(.*)$ https://templates.icostl.com/$1 [R=301,L]
+    RewriteRule ^(.*)$ https://count.icostl.com/$1 [R=301,L]
+
+    # Old address. It's in the promo video and may be in files people already have, so keep it
+    # forwarding. Google's verification file stays put so Search Console still recognizes it.
+    RewriteCond %{HTTP_HOST} ^templates\.icostl\.com$ [NC]
+    RewriteRule !^google[0-9a-f]+\.html$ https://count.icostl.com%{REQUEST_URI} [R=301,L]
 
     # Hostinger's "Coming soon" placeholder
-    RewriteRule ^default\.php$ https://templates.icostl.com/ [R=301,L]
+    RewriteRule ^default\.php$ https://count.icostl.com/ [R=301,L]
 </IfModule>
 
 # File names here aren't hashed, so keep caching short and edits show up the same day
