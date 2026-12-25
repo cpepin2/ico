@@ -3,7 +3,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,.mark,.bottle text{font-weight:800;font-stretch:72%;line-height:1.02;text-wrap:balance}
+h1,h2,h3,.bottle text{font-weight:800;font-stretch:72%;line-height:1.02;text-wrap:balance}
 h1,h2,h3,p,ol,dl,dd{margin:0}
 h2{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--teal)}
 h3{font-size:1.5rem;color:var(--teal);line-height:1.15}
@@ -19,7 +19,7 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 .hero{background:var(--teal);color:var(--cream);padding-bottom:clamp(2.5rem,5vw,4.5rem)}
 nav{display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem}
 nav a{padding:.6rem 0}
-.mark{background:var(--cream);color:var(--deep);font-size:1.3rem;padding:.4rem .6rem .45rem}
+.logo{width:auto;height:2.1rem}
 .split{display:grid;gap:2.25rem;padding-top:clamp(1rem,3vw,2.5rem)}
 h1{font-size:clamp(2.75rem,5.3vw,4.5rem);line-height:.97;font-stretch:68%}h1 span{display:block}
 .pitch p{margin-top:1.25rem;font-size:1.15rem;max-width:34em}
@@ -91,5 +91,5 @@ footer a{padding:.5rem 0}
   .pour .two{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
   .get .two{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}
 }
-@media(max-width:480px){table{font-size:.86rem}thead th{font-size:.8rem}th,td{padding-inline:.15rem}th:first-child{padding-left:.45rem}.tag{min-width:2.7rem;font-size:1.05rem}.mark{font-size:1.15rem}}
+@media(max-width:480px){table{font-size:.86rem}thead th{font-size:.8rem}th,td{padding-inline:.15rem}th:first-child{padding-left:.45rem}.tag{min-width:2.7rem;font-size:1.05rem}.logo{height:1.85rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

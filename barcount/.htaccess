@@ -1,4 +1,4 @@
-# barcount.icostl.com: the phone counting page for the Bar Inventory Workbook (plain HTML, no PHP)
+# barcount.icostl.com: the Countpar phone counting page (plain HTML, no PHP)
 DirectoryIndex index.html
 ErrorDocument 404 default
 

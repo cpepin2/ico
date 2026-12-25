@@ -1,6 +1,7 @@
 {
-// Layout of the Bar Inventory Workbook: item rows start at row 6, counts for areas 1-4 sit in H:K,
+// Layout of the Countpar workbook (sold as the Bar Inventory Workbook until December 2026): item rows start at row 6, counts for areas 1-4 sit in H:K,
 // and the area names are typed on Setup C11:C14.
+// The storage key and the PGT1 code further down keep their old names so saved counts and copied messages still load.
 const R0 = 6, COLS = 'HIJK', KEY = 'pgt-count-1';
 const LISTS = [
   { name: 'Liquor', tip: 'Count open bottles in tenths. 3 full bottles and one 40% full is 3.4.' },
@@ -9,7 +10,7 @@ const LISTS = [
   { name: 'Packaged Beer', tip: 'Count single cans and bottles. The case button adds a full case.' },
   { name: 'NA and Mixers', tip: 'Count open containers in tenths, and cans or bottles one by one.' }
 ];
-const NOT_WB = "This file doesn't look like the Bar Inventory Workbook. Pick the .xlsx copy of your workbook.";
+const NOT_WB = "This file doesn't look like a Countpar workbook. Pick the .xlsx copy of your workbook.";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

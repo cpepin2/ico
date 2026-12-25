@@ -1,4 +1,4 @@
-# count.icostl.com: the Plain Good Templates landing page (plain HTML, no PHP)
+# count.icostl.com: the Countpar landing page (plain HTML, no PHP)
 # The count subdomain points at this folder. templates.icostl.com was the address until
 # December 2026. It points here too, and forwards to the new one.
 DirectoryIndex index.html
