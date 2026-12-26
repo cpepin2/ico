@@ -1,6 +1,6 @@
-# count.icostl.com: the Plain Good Templates landing page (plain HTML, no PHP)
-# The count subdomain points at this folder. templates.icostl.com was the address until
-# December 2026. It points here too, and forwards to the new one.
+# The landing page moved to countpar.com in December 2026. Its old addresses, count.icostl.com,
+# templates.icostl.com and icostl.com/templates/, all forward there. They're in the promo video and
+# in files people already have, so keep them forwarding.
 DirectoryIndex index.html
 ErrorDocument 404 default
 
@@ -8,22 +8,8 @@ ErrorDocument 404 default
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # The same files can be reached at icostl.com/templates/. Send those visits to the real address.
-    RewriteCond %{HTTP_HOST} ^(www\.)?icostl\.com$ [NC]
-    RewriteRule ^(.*)$ https://count.icostl.com/$1 [R=301,L]
+    # Google's verification file stays put so Search Console still recognizes the old address
+    RewriteRule ^google[0-9a-f]+\.html$ - [L]
 
-    # Old address. It's in the promo video and may be in files people already have, so keep it
-    # forwarding. Google's verification file stays put so Search Console still recognizes it.
-    RewriteCond %{HTTP_HOST} ^templates\.icostl\.com$ [NC]
-    RewriteRule !^google[0-9a-f]+\.html$ https://count.icostl.com%{REQUEST_URI} [R=301,L]
-
-    # Hostinger's "Coming soon" placeholder
-    RewriteRule ^default\.php$ https://count.icostl.com/ [R=301,L]
-</IfModule>
-
-# File names here aren't hashed, so keep caching short and edits show up the same day
-<IfModule mod_headers.c>
-    <FilesMatch "\.(css|js|svg|png|webp|woff2)$">
-        Header set Cache-Control "public, max-age=3600"
-    </FilesMatch>
+    RewriteRule ^(.*)$ https://countpar.com/$1 [R=301,L]
 </IfModule>

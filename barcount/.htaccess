@@ -1,4 +1,6 @@
-# barcount.icostl.com: the phone counting page for the Bar Inventory Workbook (plain HTML, no PHP)
+# The phone counting page moved to count.countpar.com in December 2026. index.html here passes along
+# any counts saved at the old address, so it has to load instead of being redirected. The workbook
+# sold as the Bar Inventory Workbook and messages people sent themselves link here, so keep it.
 DirectoryIndex index.html
 ErrorDocument 404 default
 
@@ -6,19 +8,14 @@ ErrorDocument 404 default
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # The same files can be reached at icostl.com/barcount/. Send those visits to the real address.
+    # Nothing was ever saved at icostl.com/barcount/, so send those visits straight to the new address
     RewriteCond %{HTTP_HOST} ^(www\.)?icostl\.com$ [NC]
-    RewriteRule ^(.*)$ https://barcount.icostl.com/$1 [R=301,L]
+    RewriteRule ^(.*)$ https://count.countpar.com/$1 [R=301,L]
 
-    # Hostinger's "Coming soon" placeholder
-    RewriteRule ^default\.php$ https://barcount.icostl.com/ [R=301,L]
+    RewriteRule !^(index\.html|fflate\.js)?$ https://count.countpar.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
-# File names here aren't hashed, so keep caching short and edits show up the same day
 <IfModule mod_headers.c>
-    <FilesMatch "\.(js|json|svg|png|woff2)$">
-        Header set Cache-Control "public, max-age=3600"
-    </FilesMatch>
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
