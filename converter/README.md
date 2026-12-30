@@ -19,6 +19,7 @@ npm install
 npm run build    # writes dist/, which is the whole site
 npm run serve    # http://localhost:8080
 npm test         # real conversions in Chromium, checked with ffprobe and poppler
+BASE_URL=https://ext.pepin.live/ npm test    # the same, against the live site
 ```
 
 There is no bundler. `scripts/build.mjs` copies `src/` and the library files into `dist/`.
@@ -40,7 +41,7 @@ cores. Without them the site falls back to one core and encodes video much more 
 
 ## Limits
 
-- The first video or audio conversion downloads the 33 MB engine. After that it is cached.
+- The first video or audio conversion downloads the engine, about 10 MB compressed. After that it is cached.
 - Results are held in memory, so expect trouble with results over about 1 GB, less on phones.
 - PDF to text reads real text only. Scanned pages would need OCR.
 - PDFs that are locked or protected against changes can't be edited.

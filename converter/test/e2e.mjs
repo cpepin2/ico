@@ -1,6 +1,7 @@
 // Runs real conversions in Chromium and checks the results with native tools.
 // Sections run at the same time, each with its own server, browser and files.
 // Run one with: node test/e2e.mjs video
+// Test the live site with: BASE_URL=https://ext.pepin.live/ npm test
 // Needs ffmpeg, ffprobe, poppler (pdfinfo, pdftotext), Python with Pillow, unzip and Playwright.
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, rmSync, statSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { serve } from '../scripts/serve.mjs';
 
-const SECTIONS = ['video', 'sound', 'trim', 'compress', 'audio', 'image', 'pdf', 'fallback'];
+const SECTIONS = ['video', 'sound', 'trim', 'compress', 'audio', 'image', 'pdf', ...(process.env.BASE_URL ? [] : ['fallback'])];
 const section = process.argv[2];
 if (!section) {
   const codes = await Promise.all(SECTIONS.map((name) => new Promise((resolve) => {
@@ -88,7 +89,7 @@ async function open(files, options = {}) {
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) errors.push(m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/`);
+  await page.goto(process.env.BASE_URL ?? `http://127.0.0.1:${port}/`);
   await page.setInputFiles('#picker', files.map(f));
   return page;
 }
