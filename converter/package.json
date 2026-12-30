@@ -1,0 +1,23 @@
+{
+  "name": "ext-converter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "File converter that runs entirely in the browser",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node test/e2e.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.13.0",
+    "@ffmpeg/core-mt": "0.13.0",
+    "@ffmpeg/ffmpeg": "0.13.0",
+    "@fontsource-variable/anybody": "6.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0",
+    "fflate": "0.8.4",
+    "heic-to": "1.6.7",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ext: convert video, audio, images and PDFs</title>
+  <meta name="description" content="Convert video, audio, images and PDFs in your browser. Files are never uploaded.">
+  <meta name="theme-color" content="#0e3b34">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="main">
+    <header class="intro" id="intro">
+      <p class="demo" aria-hidden="true"><span id="demo-base">holiday</span><span class="demo-ext" id="demo-ext" data-kind="video">.mov</span></p>
+      <h1>Change the extension. This time the file changes too.</h1>
+      <p class="lede">Convert video, audio, images and PDFs. Everything happens on your device, so nothing is uploaded.</p>
+    </header>
+
+    <div class="add">
+      <input type="file" id="picker" class="visually-hidden" multiple>
+      <label for="picker" class="button" id="picker-label">Choose files</label>
+      <p class="add-hint">or drop them anywhere on this page</p>
+    </div>
+
+    <p id="notice" class="notice" role="status"></p>
+    <div id="groups"></div>
+
+    <dl class="formats" id="formats">
+      <div data-kind="video"><dt>Video</dt><dd>to another format, a GIF or just the audio. Trim it, or shrink it to a size limit</dd></div>
+      <div data-kind="audio"><dt>Audio</dt><dd>to MP3, M4A, WAV, FLAC or OGG, trimmed if you like</dd></div>
+      <div data-kind="image"><dt>Images</dt><dd>to one PDF, or to JPG, PNG or WebP</dd></div>
+      <div data-kind="pdf"><dt>PDF</dt><dd>merged, split or rotated, or turned into images or text</dd></div>
+    </dl>
+    <noscript><p class="notice">This converter needs JavaScript, because your browser does the converting.</p></noscript>
+  </main>
+
+  <footer>
+    <p>Built with FFmpeg, PDF.js, pdf-lib and libheif. <a href="licenses.html">Licenses and source code</a></p>
+  </footer>
+  <div class="drop" id="drop" hidden><p>Drop to add</p></div>
+  <p id="live" class="visually-hidden" role="status"></p>
+</body>
+</html>
